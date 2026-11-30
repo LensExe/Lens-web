@@ -50,7 +50,10 @@ export const sendEmailVerificationOtp = () =>
 
 /** POST /api/v1/auth/email/verify with the target email and six-digit OTP. */
 export const verifyEmail = (body: AuthOtpDto) =>
-  backendPost<ApiObject, AuthOtpDto>("/auth/email/verify", body);
+  backendPost<ApiObject, AuthOtpDto>("/auth/email/verify", {
+    ...body,
+    email: body.email.trim(),
+  });
 
 export const getGoogleLoginUrl = () =>
   backendGet<{ authorization_url: string }>("/keycloak/google/login");
